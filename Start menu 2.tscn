@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://bf5qgfq7q6xej"]
+
+[ext_resource type="PackedScene" uid="uid://cq0pl7d8wilpr" path="res://Start Menu Scene/horror_street_lamp.glb" id="1_xhrr6"]
+[ext_resource type="FontFile" uid="uid://omyob4xc71t2" path="res://Font/Creaking-Crypt-Font/CreakingCrypt-Regular.ttf" id="2_3odtm"]
+[ext_resource type="Script" uid="uid://cgq01f2jsk5vg" path="res://Chair Spot light.gd" id="2_gohqd"]
+[ext_resource type="Script" uid="uid://cedfusdcpok1h" path="res://Street Light.gd" id="2_pgo0u"]
+[ext_resource type="Texture2D" uid="uid://r4rl2lqes5ym" path="res://Photo/FullMoon2010.jpg.webp" id="3_bv6aw"]
+[ext_resource type="FontFile" uid="uid://bc5k1kgidjwhh" path="res://Font/rusty-attack-demo/RUSTY ATTACK DEMO Regular.otf" id="6_p4b1v"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_yq4hh"]
+sky_top_color = Color(0.019607844, 0.02745098, 0.07450981, 1)
+sky_horizon_color = Color(0.14117648, 0.105882354, 0.1882353, 1)
+ground_bottom_color = Color(0.019607844, 0.019607844, 0.03529412, 1)
+ground_horizon_color = Color(0.09019608, 0.07450981, 0.11764706, 1)
+
+[sub_resource type="Sky" id="Sky_8ylhw"]
+sky_material = SubResource("ProceduralSkyMaterial_yq4hh")
+
+[sub_resource type="Environment" id="Environment_3odtm"]
+background_mode = 2
+background_color = Color(0.09635419, 0.09635419, 0.09635419, 1)
+background_energy_multiplier = 0.44
+sky = SubResource("Sky_8ylhw")
+ambient_light_source = 2
+ambient_light_color = Color(0.0703125, 0.0703125, 0.0703125, 1)
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.025
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bv6aw"]
+emission_enabled = true
+emission = Color(0.7176471, 0.007843138, 0.023529412, 1)
+emission_texture = ExtResource("3_bv6aw")
+
+[sub_resource type="SphereMesh" id="SphereMesh_3odtm"]
+material = SubResource("StandardMaterial3D_bv6aw")
+
+[sub_resource type="FontVariation" id="FontVariation_pgo0u"]
+base_font = ExtResource("2_3odtm")
+
+[node name="Node3D" type="Node3D" unique_id=2037885294]
+
+[node name="Sketchfab_Scene" parent="." unique_id=103138240 instance=ExtResource("1_xhrr6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011994958, 0, 0.020315528)
+
+[node name="Dark Mountain" parent="." unique_id=708336723 instance=ExtResource("1_xhrr6")]
+transform = Transform3D(0.52479637, 0, 0.78923583, 0, 4.975819, 0, -0.39452323, 0, 1.0498445, -8.73885, 0, 60.25405)
+
+[node name="Dark Mountain2" parent="." unique_id=661845087 instance=ExtResource("1_xhrr6")]
+transform = Transform3D(-0.023704227, 0, -1.5941976, 0, 4.8414254, 0, 0.9108967, 0, -0.041485768, -15.589618, 0.17676544, 37.817307)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1498724851]
+transform = Transform3D(-0.97742444, 0, -0.21128541, 0, 1, 0, 0.21128541, 0, -0.9774244, -1.0581331, 1.3507452, -0.9719372)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1069767394]
+environment = SubResource("Environment_3odtm")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="WorldEnvironment" unique_id=306442876]
+transform = Transform3D(-0.97632176, 7.274164e-09, 0.21632344, 0.103829816, 0.87728226, 0.46860987, -0.18977672, 0.47997484, -0.85650975, 1.5933628, 2.3279939, 1.0033724)
+light_energy = 3.153
+shadow_enabled = true
+spot_angle = 29.72
+spot_angle_attenuation = 0.12940818
+script = ExtResource("2_gohqd")
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="WorldEnvironment" unique_id=61940249]
+transform = Transform3D(0.7589639, -0.6500641, -0.037288763, 0.5315376, 0.58546925, 0.6121222, -0.37608725, -0.484399, 0.78988355, 0.87629986, 1.9634414, 1.3221698)
+light_energy = 3.341
+shadow_enabled = true
+spot_range = 2.2056832
+spot_angle = 71.19
+spot_angle_attenuation = 0.12940818
+script = ExtResource("2_pgo0u")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1381502491]
+transform = Transform3D(39.58543, 0, -11.779796, 0, 35.32637, 0, 9.068265, 0, 51.42199, 25.936447, 31.201454, 118.56366)
+mesh = SubResource("SphereMesh_3odtm")
+
+[node name="Label" type="Label" parent="." unique_id=1309657405]
+offset_left = 795.0
+offset_top = 109.0
+offset_right = 1141.0
+offset_bottom = 318.0
+theme_override_colors/font_color = Color(0.7176471, 0.007843138, 0.023529412, 1)
+theme_override_fonts/font = SubResource("FontVariation_pgo0u")
+theme_override_font_sizes/font_size = 100
+text = "NO Name"
+
+[node name="Button" type="Button" parent="." unique_id=1156554565]
+anchors_preset = -1
+anchor_left = 0.657
+anchor_top = 0.418
+anchor_right = 0.657
+anchor_bottom = 0.418
+offset_left = 213.13599
+offset_top = 81.13599
+offset_right = 487.136
+offset_bottom = 200.13599
+scale = Vector2(0.42110422, 0.36294347)
+theme_override_colors/font_color = Color(0.7176471, 0.007843138, 0.023529412, 1)
+theme_override_fonts/font = ExtResource("6_p4b1v")
+theme_override_font_sizes/font_size = 110
+text = "Play"
+flat = true
+
+[node name="Button2" type="Button" parent="." unique_id=2125152687]
+anchors_preset = -1
+anchor_left = 0.657
+anchor_top = 0.418
+anchor_right = 0.657
+anchor_bottom = 0.418
+offset_left = 212.13599
+offset_top = 141.13599
+offset_right = 486.136
+offset_bottom = 260.136
+scale = Vector2(0.42110422, 0.36294347)
+theme_override_colors/font_color = Color(0.7176471, 0.007843138, 0.023529412, 1)
+theme_override_fonts/font = ExtResource("6_p4b1v")
+theme_override_font_sizes/font_size = 110
+text = "Setting"
+flat = true
+
+[node name="Button3" type="Button" parent="." unique_id=1526159642]
+anchors_preset = -1
+anchor_left = 0.657
+anchor_top = 0.418
+anchor_right = 0.657
+anchor_bottom = 0.418
+offset_left = 211.13605
+offset_top = 202.13599
+offset_right = 535.136
+offset_bottom = 321.136
+scale = Vector2(0.42110422, 0.36294347)
+theme_override_colors/font_color = Color(0.7176471, 0.007843138, 0.023529412, 1)
+theme_override_fonts/font = ExtResource("6_p4b1v")
+theme_override_font_sizes/font_size = 110
+text = "Quit
+"
+flat = true

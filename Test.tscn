@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cf2bcfvm5xjrj"]
+
+[ext_resource type="PackedScene" uid="uid://cq0pl7d8wilpr" path="res://Start Menu Scene/horror_street_lamp.glb" id="1_njov2"]
+[ext_resource type="PackedScene" path="res://Font/rusty-attack-demo/player.tscn" id="2_2au82"]
+[ext_resource type="Script" uid="uid://bdkh6beyvjbqv" path="res://NO_NAME_Godot48_Gameplay/scripts/player_controller.gd" id="3_2au82"]
+[ext_resource type="PackedScene" path="res://NO_NAME_Godot48_Gameplay/scenes/monster.tscn" id="4_aq4fw"]
+[ext_resource type="Script" uid="uid://bdplomj6s3d74" path="res://NO_NAME_Godot48_Gameplay/scripts/monster_chase.gd" id="5_ivycn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2au82"]
+size = Vector3(100, 1, 100)
+
+[node name="Node3D" type="Node3D" unique_id=220078810]
+
+[node name="Sketchfab_Scene" parent="." unique_id=708336723 instance=ExtResource("1_njov2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011994958, 0, 0.020315528)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene" unique_id=1003986626]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/StaticBody3D" unique_id=1575212401]
+shape = SubResource("BoxShape3D_2au82")
+
+[node name="Player" parent="." unique_id=1914799051 instance=ExtResource("2_2au82")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7145199, 0.87206316, -0.66133714)
+script = ExtResource("3_2au82")
+
+[node name="Monster" parent="." unique_id=41484939 instance=ExtResource("4_aq4fw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.631076)
+script = ExtResource("5_ivycn")
